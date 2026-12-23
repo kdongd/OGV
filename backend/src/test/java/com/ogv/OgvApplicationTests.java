@@ -2,6 +2,7 @@ package com.ogv;
 
 import jakarta.persistence.EntityManagerFactory;
 import org.flywaydb.core.Flyway;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -25,6 +26,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class OgvApplicationTests {
 
     @Test
+    @DisplayName("PostgreSQL에 모든 마이그레이션을 적용하고 JPA가 스키마를 검증한다")
     void migrationsAndJpaUsePostgres(@Autowired Flyway flyway, @Autowired JdbcClient jdbc,
                                      @Autowired EntityManagerFactory jpa) {
         flyway.validate();
@@ -34,6 +36,7 @@ class OgvApplicationTests {
     }
 
     @Test
+    @DisplayName("세션 속성을 PostgreSQL에 저장하고 다시 읽는다")
     void sessionAttributesRoundTrip(@Autowired JdbcIndexedSessionRepository sessions) {
         verifyRoundTrip(sessions);
     }
@@ -48,7 +51,8 @@ class OgvApplicationTests {
     }
 
     @Test
-    void defaultProfileOnlyExposesHealth(@Autowired MockMvc mvc) throws Exception {
+    @DisplayName("기본 환경에서는 서버 상태를 공개하고 문서와 미등록 경로를 차단한다")
+    void protectsDocsAndUnknownRoutes(@Autowired MockMvc mvc) throws Exception {
         mvc.perform(get("/actuator/health")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"))
                 .andExpect(jsonPath("$.components").doesNotExist());
