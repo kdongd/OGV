@@ -5,9 +5,15 @@ import org.springframework.http.HttpStatus;
 public final class ApiException extends RuntimeException {
     private final HttpStatus status;
     private final String code;
+    private final Long shortfall;
 
     public ApiException(HttpStatus status, String code, String message) {
+        this(status,code,message,null);
+    }
+
+    public ApiException(HttpStatus status, String code, String message, Long shortfall) {
         super(message);
+        this.shortfall = shortfall;
         this.status = status;
         this.code = code;
     }
@@ -17,7 +23,7 @@ public final class ApiException extends RuntimeException {
     }
 
     public ApiError error() {
-        return new ApiError(code, getMessage());
+        return new ApiError(code, getMessage(),shortfall);
     }
 
     public static ApiException notFound() {
