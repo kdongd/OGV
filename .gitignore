@@ -1,0 +1,15 @@
+.DS_Store
+.idea/
+*.iml
+.gradle/
+build/
+out/
+.env
+.env.*
+*.local.properties
+
+# Local planning notes, mockups and internal design drafts
+/docs/
+/output/
+/backend/design/
+/backend/ARCHITECTURE.md
