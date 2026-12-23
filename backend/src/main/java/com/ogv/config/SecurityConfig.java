@@ -18,14 +18,21 @@ class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, Environment environment, ObjectMapper mapper) {
+        http.csrf(csrf -> csrf.ignoringRequestMatchers("/api/v1/payments/webhook"));
+        http.logout(logout -> logout.logoutUrl("/api/v1/logout").logoutSuccessHandler((req,res,auth) -> res.setStatus(204)));
         http.authorizeHttpRequests(access -> {
+            access.requestMatchers(HttpMethod.POST,"/api/v1/payments/webhook").permitAll();
             access.requestMatchers("/actuator/health").permitAll();
             if (environment.matchesProfiles("local & !prod")) {
                 access.requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs",
                         "/v3/api-docs/**", "/v3/api-docs.yaml").permitAll();
             }
             access.requestMatchers(HttpMethod.GET, "/api/v1/session", "/api/v1/business-days",
-                    "/api/v1/tables/availability", "/api/v1/menus").permitAll();
+                    "/api/v1/tables/availability", "/api/v1/menus", "/api/v1/posts",
+                    "/api/v1/posts/*/poster", "/api/v1/benefits").permitAll();
+            access.requestMatchers("/api/v1/members/me", "/api/v1/members/me/**", "/api/v1/identity-checks",
+                    "/api/v1/identity-checks/complete", "/api/v1/reservations/**", "/api/v1/lost-inquiries",
+                    "/api/v1/bottles/me").authenticated();
             access.requestMatchers("/api/v1/admin/**").hasAnyRole("OPERATOR", "OWNER", "LEAD");
             access.anyRequest().denyAll();
         });

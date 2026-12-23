@@ -24,7 +24,9 @@ public class VenueRepository {
         return jdbc.sql("""
                 SELECT business_date, day_kind, opens_at, closes_at, closed,
                        NOT closed AND closes_at > current_timestamp AND day_kind = 'WEEKDAY'
-                           AND (visit_limit IS NULL OR visit_limit > 0) AS visit_open
+                           AND (visit_limit IS NULL OR visit_limit > (SELECT count(*) FROM reservations r
+                                  WHERE r.day_id=business_days.id AND r.kind='VISIT'
+                                    AND r.state IN ('CONFIRMED','ARRIVED','REQUESTED'))) AS visit_open
                 FROM business_days WHERE business_date BETWEEN ? AND ? ORDER BY business_date
                 """).params(from, to).query((rs, row) -> new BusinessDay(
                 rs.getObject("business_date", LocalDate.class), DayKind.valueOf(rs.getString("day_kind")),
@@ -109,6 +111,11 @@ public class VenueRepository {
     }
 
     public void block(long dayId, long tableId) {
+        if (jdbc.sql("SELECT count(*) FROM table_allocations WHERE day_id=? AND table_id=? AND released_at IS NULL AND kind<>'BLOCK'")
+                .params(dayId,tableId).query(Long.class).single() > 0) {
+            throw new com.ogv.common.ApiException(org.springframework.http.HttpStatus.CONFLICT,
+                    "TABLE_TAKEN","이미 배정되었거나 결제 중인 테이블입니다.");
+        }
         jdbc.sql("""
                 INSERT INTO table_allocations (day_id, table_id, kind, state)
                 VALUES (?, ?, 'BLOCK', 'BLOCKED')
