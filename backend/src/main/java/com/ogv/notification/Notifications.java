@@ -52,7 +52,11 @@ public class Notifications {
                     RETURNING *
                 )
                 SELECT n.dedup_key request_key,n.template_code,n.locale,r.public_id reservation_id,
-                       r.expected_at,b.expires_on,b.keep_code,
+                       r.expected_at,b.expires_on,b.keep_code,t.deposit_krw,t.basis_krw,t.table_code,
+                       r.party_size,d.business_date,policy.notice,
+                       CASE WHEN t.terms_code='SPECIAL' THEN r.expected_at-interval '24 hours' END full_refund_deadline,
+                       CASE WHEN (policy.rules->>'penaltyDisclosed')::boolean THEN r.expected_at-interval '1 hour' END late_deadline,
+                       f.amount_krw refund_krw,
                        CASE WHEN n.template_code LIKE 'ADMIN_%' THEN m.phone
                             ELSE coalesce(b.contact_phone,r.contact_phone,m.phone) END phone,
                        CASE WHEN n.template_code LIKE 'ADMIN_%' THEN m.email ELSE coalesce(r.contact_email,m.email) END email,
@@ -63,12 +67,19 @@ public class Notifications {
                        (SELECT count(*)+1 FROM delivery_attempts WHERE notification_id=n.id) attempt
                 FROM job n LEFT JOIN kept_bottles b ON n.bottle_id=b.id
                 LEFT JOIN reservations r ON n.reservation_id=r.id LEFT JOIN members m ON n.recipient_id=m.id
+                LEFT JOIN business_days d ON d.id=r.day_id LEFT JOIN table_bookings t ON t.reservation_id=r.id
+                LEFT JOIN booking_policies policy ON policy.id=r.policy_id LEFT JOIN payments p ON p.reservation_id=r.id
+                LEFT JOIN refunds f ON f.payment_id=p.id
                 """,id);
         if (messages.isEmpty()) return;
         var message=messages.getFirst();
         long attempt=(long)message.remove("attempt");
         if (Boolean.TRUE.equals(message.remove("obsolete"))) {
             db.update("UPDATE notifications SET state='CANCELLED' WHERE id=?",id);
+            return;
+        }
+        if (!message.containsKey("phone") && !message.containsKey("email")) {
+            db.update("UPDATE notifications SET state='FAILED' WHERE id=?",id);
             return;
         }
         String channel=message.containsKey("phone")?"ALIMTALK":"EMAIL";

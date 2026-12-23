@@ -52,6 +52,20 @@ public class BookingPolicy {
                 """,value.effectiveFrom,value.tableAgeLimit,value.depositCapKrw,value.holdMinutes,value.notice,db.json(value.rules)));
     }
 
+    static String terms(long paid,boolean special,boolean disclosed,OffsetDateTime visit) {
+        if (!disclosed) return "예약금 20% 한도. 취소·노쇼 시 전액 환급.";
+        var at=visit.atZoneSameInstant(SEOUL);
+        var format=java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        String one=at.minusHours(1).format(format);
+        String early=special
+                ? "지정 구역·단체 40% 한도. "+at.minusHours(24).format(format)+"까지 전액, 이후 "+one
+                  +"까지 "+refund(paid,true,true,Duration.ofHours(1),false)+"원 환급."
+                : "일반 20% 한도. "+one+"까지 전액 환급.";
+        return early+" 이후 취소 시 "+refund(paid,special,true,Duration.ZERO,false)
+                +"원 환급. 사전 연락 없이 방문하지 않아 매장에서 노쇼로 확인하면 예약금 "+paid
+                +"원을 위약금으로 공제합니다. 모든 시각은 한국 기준입니다.";
+    }
+
     static long refund(long deposit,boolean special,boolean disclosed,Duration remaining,boolean noShow) {
         if (!disclosed) return deposit;
         if (noShow) return 0;

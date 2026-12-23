@@ -24,6 +24,9 @@ public class Bottles {
     private final Store db;
     private final Photos photos;
     private final BottleLinker linker;
+
+    @org.springframework.beans.factory.annotation.Value("${ogv.bottle.reminder-days:3}")
+    private int reminderDays;
     private static final String BASE="""
             SELECT id cursor_id,id bottle_id,keep_code code,bottle_name,stored_at,expires_on,state
             """;
@@ -83,7 +86,7 @@ public class Bottles {
                 INSERT INTO notifications(dedup_key,bottle_id,recipient_id,template_code,locale,state,scheduled_at)
                 SELECT ?,b.id,b.member_id,'BOTTLE_EXPIRY',coalesce(m.locale,'ko'),'WAITING',?
                 FROM kept_bottles b LEFT JOIN members m ON b.member_id=m.id WHERE b.id=?
-                ""","bottle:"+id+":"+UUID.randomUUID(),expires.minusDays(3).atTime(15,0).atZone(SEOUL).toOffsetDateTime(),id);
+                ""","bottle:"+id+":"+UUID.randomUUID(),expires.minusDays(reminderDays).atTime(15,0).atZone(SEOUL).toOffsetDateTime(),id);
     }
 
     @GetMapping("/admin/bottles/{id}/photo")

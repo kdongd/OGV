@@ -52,13 +52,13 @@ public class Payments {
                     """,r.get("id"),db.fingerprint(List.of(actor(),uuid,key)),uuid.toString(),r.get("depositKrw"));
             return db.one("SELECT id,checkout_url,amount_krw,request_key,state FROM payments WHERE reservation_id=?",r.get("id"));
         });
-        check("PENDING".equals(payment.get("state")),"결제 상태를 확인해 주세요.");
+        check(Set.of("PENDING","UNKNOWN").contains(payment.get("state")),"결제 상태를 확인해 주세요.");
         String url=(String)payment.get("checkoutUrl");
         if (url==null) {
             var result=provider.post("/payments/checkout",fields("orderId",uuid,"requestKey",payment.get("requestKey"),
                     "amountKrw",payment.get("amountKrw"),"currency","KRW"),Checkout.class);
             url=ProviderClient.redirect(result.checkoutUrl);
-            db.update("UPDATE payments SET checkout_url=? WHERE id=? AND state='PENDING'",url,payment.get("id"));
+            db.update("UPDATE payments SET checkout_url=? WHERE id=? AND state IN ('PENDING','UNKNOWN')",url,payment.get("id"));
         }
         return fields("checkoutUrl",url,"amountKrw",payment.get("amountKrw"),"state","PENDING");
     }

@@ -125,7 +125,9 @@ public class BookingController {
         if (alcohol<minimum) throw new ApiException(HttpStatus.UNPROCESSABLE_CONTENT,"MINIMUM_NOT_MET",
                 "주류 최소 주문금액이 부족합니다.",minimum-alcohol);
         boolean special=settings.rules().special((String)table.get("zone"),input.partySize);
-        long deposit=Math.min(settings.depositCapKrw(),Math.min(total,500000)*(special?40:20)/100);
+        // Apply the ratio without overflowing when a client submits a large quantity.
+        int percentage=special?40:20;
+        long deposit=Math.min(settings.depositCapKrw(),total/100*percentage+total%100*percentage/100);
         check(deposit>0,"예약금을 산정할 수 없습니다.");
         String token=db.fingerprint(List.of(actor(),input,e,table,lines,deposit));
         return new Offer(e,table,lines,token,alcohol,total,deposit,special);
@@ -136,10 +138,7 @@ public class BookingController {
     public Object quote(@RequestBody @Valid Quote input) {
         var offer=price(input);
         var settings=offer.eligibility.policy.settings();
-        String terms=settings.rules().penaltyDisclosed()
-                ? (offer.special?"40% 한도. 24시간 전까지 전액, 이후 1시간 전까지 50% 환급. ":"20% 한도. 1시간 전까지 전액 환급. ")
-                  +"1시간 미만 25% 환급, 노쇼 환급 없음."
-                : "20% 한도. 취소·노쇼 시 전액 환급.";
+        String terms=BookingPolicy.terms(offer.deposit,offer.special,settings.rules().penaltyDisclosed(),input.expectedAt);
         return fields("quoteToken",offer.token,"alcoholKrw",offer.alcohol,"minimumKrw",offer.table.get("minimumKrw"),
                 "totalKrw",offer.total,"depositKrw",offer.deposit,"notice",settings.notice()+" "+terms);
     }
