@@ -1,0 +1,56 @@
+.week { margin-top:26px; container-type:inline-size }
+.heading .week-instagram {
+  gap:6px; color:#eee;
+  font:600 13px/1.2 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;
+  letter-spacing:-.025em;
+}
+.week .heading h2 span { color:#ff4938 }
+.week-body { display:grid; grid-template-columns:58% 1fr; gap:5%; align-items:center }
+.week-view { overflow:hidden; aspect-ratio:4/5; border-radius:4px; background:#171516; touch-action:pan-y pinch-zoom }
+.week .week-view { aspect-ratio:58/54; background:transparent }
+.week .week-images a { display:flex; align-items:center; justify-content:center; overflow:hidden }
+.week .week-images a:focus-visible { outline:none }
+.week .week-view:has(a:focus-visible) { outline:2px solid white; outline-offset:5px }
+.week-sleeve {
+  position:relative; display:block; width:92%; aspect-ratio:5/4;
+  transform:rotate(-6deg); pointer-events:none;
+}
+.week-sleeve img {
+  position:relative; max-width:64%; background:#151515;
+  box-shadow:4px 1px 7px #0009; border-radius:1px;
+}
+.week-vinyl {
+  position:absolute; inset:0 0 0 auto; aspect-ratio:1; border-radius:50%;
+  background:
+    radial-gradient(circle, transparent 41%, #070709 42%, transparent 43% 56%, #09090c 57%, transparent 58% 79%, #101012 80%, transparent 81% 95%, #111113 96%),
+    repeating-radial-gradient(circle, #050508a6 0 .55px, transparent .95px 1.8px),
+    conic-gradient(from 25deg, #101012, #303033 26deg, #77767c 47deg, #232327 68deg, #0b0b0d 103deg, #36363a 150deg, #111114 190deg, #66666a 223deg, #111114 254deg, #28282b 305deg, #101012);
+  box-shadow:0 0 0 1px #656568, inset 0 0 0 2px #111113;
+  animation:week-spin 7s linear infinite;
+}
+.week-vinyl span {
+  position:absolute; inset:34%; border-radius:50%; padding-top:4%; text-align:center;
+  background:radial-gradient(circle, #090909 8%, #ff3b27 10% 60%, #98170f 61% 63%, #ff3725 64%);
+  color:#340705; font:700 2.6cqw/1 'Space Grotesk Variable',sans-serif; letter-spacing:-.06em;
+}
+@keyframes week-spin { to { transform:rotate(1turn) } }
+.week-strip,.week-images,.week-images a,.week-images img {
+  display:block; height:100%; width:100%; touch-action:pan-y pinch-zoom; user-select:none;
+}
+.week-images { display:flex }
+.week-images a { flex:none }
+.week-images img { object-fit:contain; pointer-events:none }
+.week-info { display:flex; flex-direction:column; justify-content:space-between; align-self:stretch }
+.week-info a { display:block; padding-top:2cqw }
+.week-info a span { display:flex; align-items:center; gap:3px; font-size:13px }
+.week-info a span:first-child { color:#ccc5c2; font-size:clamp(12px,3.7cqw,16px); letter-spacing:.06em }
+.week-info strong { margin:1.5cqw 0 4cqw; font:600 14cqw/.85 'Barlow Condensed',sans-serif; letter-spacing:-.04em }
+.week-info em { display:block; margin-top:-.5cqw; color:#ff4537; font:italic 600 12.6cqw/1 'Bodoni Moda',Georgia,serif; letter-spacing:-.075em }
+.week-switch { display:flex; align-items:center; gap:4px; margin:0 0 -7px -13px }
+.week-switch span { color:#b5b2b5; font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap }
+.week .week-switch { gap:min(4px,1cqw); margin-right:-10px }
+.week-switch button { display:grid; place-items:center; width:44px; height:44px }
+.week-full .week-body { display:block }
+.week-full .week-view { max-height:calc(100dvh - 285px - env(safe-area-inset-bottom) - env(safe-area-inset-top)); margin:auto }
+.week-full .week-switch { justify-content:center; margin:6px 0 0 }
+@media(min-width:840px) { .week { margin-top:0 } }

@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "OGV",
+  "short_name": "OGV",
+  "description": "OGV의 이벤트와 테이블 예약을 확인하세요.",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#101011",
+  "background_color": "#101011",
+  "icons": [
+    { "src": "/icons/ogv-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icons/ogv-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/icons/ogv-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101011" />
+  <style>
+    html { background:#000; color-scheme:dark }
+    .boot {
+      position:absolute; inset:calc(env(safe-area-inset-top) + 30px) 16px auto;
+      max-width:590px; margin:auto; animation:boot-wait .2s step-end;
+    }
+    .boot::before,.boot::after { content:""; display:block; background:#19191b }
+    .boot::before { width:36%; height:18px; border-radius:4px }
+    .boot::after { margin-top:64px; aspect-ratio:1; border-radius:12px }
+    @keyframes boot-wait { from { visibility:hidden } to { visibility:visible } }
+  </style>
+  <meta name="apple-mobile-web-app-title" content="OGV" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/ogv-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/ogv-192.png" />
+  <title>OGV</title>
+  <link rel="preload" href="/art/ogv-table-service.jpg" as="image" />
+</head>
+<body>
+  <div id="root"><div class="boot" role="status" aria-label="OGV 불러오는 중"></div></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

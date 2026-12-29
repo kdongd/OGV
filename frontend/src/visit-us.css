@@ -1,0 +1,23 @@
+.visit-us {
+  margin:38px 0 0; padding-top:34px; border-top:1px solid #ffffff26;
+  text-align:center; font-size:13px; color:#b7b4b4;
+}
+.visit-us h2 {
+  margin:0 0 16px; color:#ff4b3c; font:600 15px/1 'Barlow Condensed',sans-serif;
+  letter-spacing:.19em; padding-left:.19em;
+}
+.visit-us strong { color:#fff9ef; font:600 22px/1.15 'Barlow Condensed',sans-serif; letter-spacing:.025em }
+.visit-us address { margin:5px auto 0; font-style:normal; text-wrap:balance; word-break:keep-all }
+.visit-us dl {
+  display:grid; grid-template-columns:auto auto; width:max-content; gap:3px 22px;
+  margin:15px auto 2px; align-items:center;
+  font:500 12px/1.5 ui-monospace,Menlo,Consolas,monospace;
+}
+.visit-us dt { text-align:left }
+.visit-us dd { margin:0; color:#e8e6e2 }
+.visit-us a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; color:#fff }
+.visit-us .directions { gap:3px; font-weight:600 }
+.visit-links { display:flex; justify-content:center; gap:5px }
+.visit-links a { width:44px }
+.visit-us a:active { opacity:.65 }
+@media (min-width:840px) { .visit-us { margin-top:18px } }
