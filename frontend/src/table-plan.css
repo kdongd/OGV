@@ -1,0 +1,128 @@
+.table-plan { container-type:inline-size; margin:4px auto 0; max-width:420px }
+.tour-views { display:grid; grid-template-columns:repeat(3,1fr); margin-bottom:6px }
+.tour-views button { min-height:44px; color:#a3a3a7; font-size:14px; font-weight:500; letter-spacing:-.025em }
+.tour-views button[aria-pressed=true] { color:#fff; font-weight:700 }
+.seating-frame,.plan-loading { aspect-ratio:1122/1402; position:relative; border-radius:10px; overflow:hidden; background:#130f0e }
+.seating-map,.seating-frame img,.fixtures { position:absolute; inset:0; width:100%; height:100% }
+.seating-frame img { object-fit:cover; pointer-events:none }
+.seating-map.space img { filter:brightness(.84) }
+.seating-map button {
+  position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center;
+  width:11cqw; height:11cqw; font-size:clamp(11px,3.5cqw,14px); line-height:1;
+}
+.seat span {
+  display:grid; place-items:center; width:9.5cqw; height:9.5cqw;
+  color:#fff; border-radius:50%; background:var(--available-seat-bg); border:1px solid #ffb6a8;
+  font-weight:650; font-variant-numeric:tabular-nums; box-shadow:0 1px 7px #0008;
+}
+.seat:is(.long,.wide,.bar-seat,.room) span { border-radius:6px }
+.seating-map .seat.room, .seat.room span { width:15cqw }
+.seat[aria-pressed=true] span { color:#211409; background:var(--champagne); border-color:#fff5d6; box-shadow:0 0 0 2px #321911,0 0 14px #ffce8287 }
+.seat:disabled { cursor:default }
+.seat:disabled span { color:#b9b2af; background:#242124; border-color:#827773; text-decoration:line-through }
+.seating-map .landmark, .seating-map .map-sign {
+  color:#faf9f7; font-size:clamp(10px,3.2cqw,13px); white-space:nowrap;
+  font-weight:500; letter-spacing:-.02em; line-height:1;
+}
+.seating-map .landmark { width:auto; min-width:12cqw }
+.seating-map .map-sign { position:absolute; transform:translate(-50%,-50%); pointer-events:none }
+.space .map-sign {
+  font-size:clamp(9px,2.85cqw,11px); padding:3px 4px; border-radius:3px;
+  background:#160d0bc9; border:1px solid #ffffff42;
+}
+.seating-map .landmark.bar { min-width:8cqw }
+.space .map-sign.bar { font-size:clamp(11px,3.35cqw,13px); font-weight:600; padding:4px 1.45cqw }
+.space .map-sign.dj { font-size:clamp(10px,3.1cqw,13px); padding:4px 8px; font-weight:550 }
+.space .map-sign.entrance { transform:translate(-50%,calc(-100% - 2px)) }
+.space .map-sign.wc { padding:2px 3px; font-size:clamp(9px,2.7cqw,11px) }
+.fixtures { background:radial-gradient(ellipse,#211716,#100d0d); border:1px solid #77533e; border-radius:inherit }
+.fixtures > div { position:absolute; background:#2a1c19; border:1px solid #8a614a; border-radius:4px }
+.fixtures .bar-counter { inset:12% 73% 42% 6%; background:linear-gradient(90deg,#34231d,#57392b) }
+.fixtures .dj-desk { inset:12% 29% 75% 32% }
+.fixtures .suite { inset:24% 5% 53% 73%; box-shadow:inset -6px 0 #722d33,inset 0 6px #722d33,inset 0 -6px #722d33 }
+.fixtures .restroom { inset:49% 5% 37% 73%; background:transparent }
+.fixtures .sofa-left,.fixtures .sofa-right { background:none; border:none; border-bottom:6px solid #833c3c }
+.fixtures .sofa-left { inset:66% 58% 21% 4%; border-left:6px solid #833c3c }
+.fixtures .sofa-right { inset:36% 32% 27% 57%; border-right:6px solid #833c3c }
+.tour-detail { margin-top:14px }
+.tour-detail h3 { margin:0 }
+.reservation .render-note { margin-top:6px; font-size:11px; text-align:center; color:#98928e }
+.tour-guide { display:grid; align-items:center }
+.tour-guide > p { grid-area:1 / 1 }
+.tour-guide > [aria-hidden=true] { visibility:hidden }
+.seating-frame[data-view=room] { aspect-ratio:1122/1150 }
+.room-interior { position:absolute; inset:0 }
+.room-interior img { object-position:center top }
+.room-shade, .room-door { position:absolute; inset:0; pointer-events:none }
+.room-shade { background:#130302; opacity:.6 }
+.room-door {
+  background:#310d08 url('/art/room-door.jpg') center / cover no-repeat;
+  border-right:2px solid #4b2415;
+  box-shadow:inset -4px 0 6px #10000080, 6px 0 18px #100201aa;
+}
+.room-interior img[aria-busy=false] ~ .room-door,
+.room-interior img[aria-busy=false] ~ .room-shade {
+  animation:room-open 1.22s cubic-bezier(.42,0,.18,1) .22s forwards;
+}
+.room-interior img[aria-busy=false] ~ .room-shade { animation-name:room-light }
+@keyframes room-open { to { transform:translateX(-100%) } }
+@keyframes room-light { to { opacity:0 } }
+@media (prefers-reduced-motion:reduce) {
+  .room-door, .room-shade { display:none }
+}
+.room-title {
+  position:absolute; inset:auto 0 0; display:flex; justify-content:space-between; align-items:baseline;
+  gap:8px; padding:16% 5% 5%; background:linear-gradient(transparent,#0d0403e6);
+}
+.room-title h3 {
+  margin:0; font:500 clamp(17px,5.6cqw,24px)/1.22 'Bodoni Moda',Georgia,serif;
+  text-transform:uppercase; letter-spacing:.105em; color:#ffda80;
+  filter:drop-shadow(0 1px 1px #351804) drop-shadow(0 0 6px #ffad3380) drop-shadow(0 0 15px #ef831745);
+}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  .room-title h3 {
+    background-image:
+      linear-gradient(112deg,transparent 40%,#fff7cc55 46%,#fffef4 50%,#fff4b966 54%,transparent 60%),
+      linear-gradient(174deg,#b97420 4%,#ffdf86 26%,#fff4bf 42%,#e6a440 56%,#ffdf81 74%,#ca832c 98%);
+    background-size:280% 100%,100% 100%; background-position:100% 0,0 0;
+    background-repeat:no-repeat; -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .room-title h3 { animation:room-gold-shine 5.6s ease-in-out infinite }
+  }
+}
+@keyframes room-gold-shine {
+  0%, 8% { background-position:100% 0,0 0 }
+  40%, 100% { background-position:0 0,0 0 }
+}
+.room-title span { font-size:14px; font-weight:600 }
+.room-details { max-width:420px; margin:9px auto 0; text-align:center }
+.panel .room-details p { margin:0; line-height:1.5; color:#e5e4e7; font-size:14px; text-wrap:balance }
+.reservation[data-step=plan] .room-details .reservation-next {
+  position:relative; overflow:hidden; margin-top:14px; height:52px; padding:0 46px;
+  color:#281707; font-size:16px; font-weight:700; border:0;
+  background:linear-gradient(108deg,#d5a667,#f6dcab 36%,#f9e6c3 55%,#d6a467);
+  box-shadow:inset 0 1px 0 #fff1cda8,inset 0 -1px 0 #a8763b,0 5px 22px #d78a2b1c;
+}
+.room-details .reservation-next svg { position:absolute; right:19px; stroke-width:1.8 }
+.room-details .reservation-next:active { opacity:1; filter:brightness(.9) }
+@media (prefers-reduced-motion:no-preference) {
+  .room-details .reservation-next::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(110deg,transparent 35%,#fff9e86b 50%,transparent 65%);
+    transform:translateX(-100%); animation:room-button-shine 1s ease-out 1.3s forwards;
+  }
+}
+@keyframes room-button-shine { to { transform:translateX(100%) } }
+.room-details .room-offer { color:#ccc8c6; letter-spacing:-.025em }
+.room-offer span { display:block; color:#faf7f2; font-size:15px; font-weight:600; margin-bottom:3px }
+.room-offer strong {
+  display:inline-block; color:#ffda88; font-weight:700; white-space:nowrap;
+  text-shadow:0 0 12px #f8ac382b;
+}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  .room-offer strong {
+    background:linear-gradient(110deg,#efb655,#fff0bd 48%,#f4c36e);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+}

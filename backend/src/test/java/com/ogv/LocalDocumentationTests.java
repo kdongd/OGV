@@ -1,5 +1,6 @@
 package com.ogv;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -19,6 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class LocalDocumentationTests {
 
     @Test
+    @DisplayName("로컬에서 API 문서를 공개하고 미등록 경로는 차단한다")
     void localDocsAreAccessibleButOtherRoutesStayClosed(@Autowired MockMvc mvc) throws Exception {
         mvc.perform(get("/swagger-ui.html")).andExpect(status().is3xxRedirection());
         mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isOk());

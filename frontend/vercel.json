@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "test \"$VERCEL_PROJECT_NAME\" != ogv",
+  "buildCommand": "if [ \"$VERCEL_ENV\" = production ] && [ \"$OGV_LIVE\" = true ]; then npm run build; else npm run build:demo; fi",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

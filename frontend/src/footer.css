@@ -1,0 +1,20 @@
+main.home-main { padding-bottom:2px }
+.site-footer {
+  margin-inline:var(--edge); padding-bottom:calc(73px + max(12px,env(safe-area-inset-bottom)));
+  border-top:1px solid #ffffff1f; color:#99979a; text-align:center;
+  font-size:11px; font-weight:400; line-height:1.35;
+}
+.site-footer nav,.site-footer address,.site-footer .registration {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  column-gap:clamp(12px,4vw,24px); font-style:normal;
+}
+.site-footer nav { color:#c9c7c7; font-size:12px; font-weight:500 }
+.site-footer .registration { column-gap:10px }
+.site-footer a { display:inline-flex; align-items:center; min-height:34px }
+.site-footer .privacy { color:#f6f5f4; font-weight:650 }
+.site-footer address { column-gap:14px }
+.site-footer address a { min-height:24px }
+.site-footer small { font-size:10px; line-height:1.25; letter-spacing:.08em; color:#89878a }
+@media (min-width:580px) and (max-width:839px) {
+  .site-footer { max-width:590px; margin-inline:auto }
+}

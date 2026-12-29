@@ -1,0 +1,36 @@
+.goods { margin-top:26px; container-type:inline-size }
+.goods .heading h2 {
+  margin-inline-start:11px;
+  font:900 28px/1 'Arial Black',Arial,sans-serif;
+  color:#ff3b27; letter-spacing:-.055em;
+  transform:scaleX(1.08); transform-origin:left center;
+}
+@supports (-webkit-text-stroke:1px red) {
+  .goods .heading h2 { color:transparent; -webkit-text-stroke:1px #ff3b27 }
+}
+.goods-strip {
+  display:flex; gap:2cqw; overflow-x:auto; scroll-snap-type:x mandatory;
+  scrollbar-width:none; overscroll-behavior-inline:contain;
+}
+.goods-strip a {
+  flex:0 0 38cqw; min-width:0; scroll-snap-align:start; font-size:clamp(13px,3.6cqw,16px);
+  letter-spacing:-.025em; line-height:1.24; text-wrap:balance; text-align:center;
+  --tilt:-9deg;
+}
+.goods-strip a:nth-child(even) { --tilt:9deg }
+.goods-photo {
+  display:block; width:100%; aspect-ratio:1; margin:2cqw auto 0; pointer-events:none;
+  transform:rotate(var(--tilt));
+  transition:transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.goods-strip span {
+  display:block; margin:6px 0 4px; color:#aaa;
+  font:600 12px/1 'Barlow Condensed',sans-serif; letter-spacing:.09em;
+}
+.goods-strip a:is(:active,:focus-visible) .goods-photo { transform:scale(1.07) }
+@media (hover:hover) and (pointer:fine) {
+  .goods-strip { scrollbar-width:thin; scrollbar-color:#595959 #181818; padding-bottom:12px }
+  .goods-strip a:hover .goods-photo { transform:scale(1.07) }
+}
+@media (min-width:840px) { .goods { margin-top:0 } }
+@container (min-width:460px) { .goods-strip a { flex-basis:29cqw } }
